@@ -29,8 +29,8 @@
       min-height: 100vh;
       margin: 0;
       background:
-        radial-gradient(ellipse at 10% 0%, rgb(213 221 255 / 62%), transparent 34rem),
-        radial-gradient(ellipse at 100% 55%, rgb(225 239 255 / 55%), transparent 28rem),
+        linear-gradient(90deg, rgb(245 246 250 / 96%) 0%, rgb(245 246 250 / 88%) 48%, rgb(245 246 250 / 56%) 100%),
+        url("assets/project-background.png") right center / auto 100% no-repeat,
         #f5f6fa;
     }
 
@@ -249,6 +249,13 @@
       main {
         justify-content: flex-start;
         padding-block: 74px 76px;
+      }
+
+      body {
+        background:
+          linear-gradient(180deg, rgb(245 246 250 / 83%) 0%, rgb(245 246 250 / 77%) 52%, rgb(245 246 250 / 90%) 100%),
+          url("assets/project-background.png") center top / auto 100% no-repeat,
+          #f5f6fa;
       }
 
       .hero {
