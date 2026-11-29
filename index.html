@@ -3,15 +3,328 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects by gduation14-lgtm">
-  <title>Projects</title>
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A small collection of practical tools by gduation14-lgtm.">
+  <title>Projects | gduation14-lgtm</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f5f6fa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #647087;
+      --accent: #4359d8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgb(213 221 255 / 62%), transparent 34rem),
+        radial-gradient(ellipse at 100% 55%, rgb(225 239 255 / 55%), transparent 28rem),
+        #f5f6fa;
+    }
+
+    .page {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .site-header,
+    main,
+    .site-footer {
+      width: min(100% - 48px, 1040px);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #25304a;
+      font-size: 0.9rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: #202b49;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: -0.08em;
+    }
+
+    .header-note,
+    .eyebrow,
+    .project-type {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 76px 110px;
+    }
+
+    .hero {
+      max-width: 700px;
+      margin-bottom: 62px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      color: #18213a;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-weight: 720;
+      letter-spacing: -0.085em;
+      line-height: 0.96;
+    }
+
+    .intro {
+      max-width: 440px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.7;
+    }
+
+    .projects {
+      max-width: 760px;
+    }
+
+    .section-heading {
+      margin: 0 0 16px 2px;
+      color: #59647a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 42px;
+      align-items: center;
+      gap: 21px;
+      padding: 23px;
+      border: 1px solid rgb(224 228 239 / 90%);
+      border-radius: 20px;
+      background: rgb(255 255 255 / 82%);
+      box-shadow: 0 16px 45px rgb(34 47 91 / 7%), 0 2px 6px rgb(34 47 91 / 3%);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #cbd2f4;
+      box-shadow: 0 22px 54px rgb(34 47 91 / 11%), 0 3px 8px rgb(34 47 91 / 4%);
+    }
+
+    .project-card:focus-visible {
+      outline: 3px solid rgb(67 89 216 / 45%);
+      outline-offset: 4px;
+    }
+
+    .project-icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      border: 1px solid #e0e5ff;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #f1f3ff, #e8edff);
+      color: var(--accent);
+    }
+
+    .project-copy {
+      min-width: 0;
+    }
+
+    .project-type {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--accent);
+      font-size: 0.65rem;
+    }
+
+    .project-title {
+      margin: 0;
+      color: #202a42;
+      font-size: 1.22rem;
+      font-weight: 680;
+      letter-spacing: -0.035em;
+    }
+
+    .project-description {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+      line-height: 1.55;
+    }
+
+    .project-arrow {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid #e5e8f1;
+      border-radius: 50%;
+      background: #fff;
+      color: #46516a;
+      transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .project-card:hover .project-arrow {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .site-footer {
+      padding-block: 20px 28px;
+      border-top: 1px solid rgb(215 220 233 / 75%);
+      color: #7a8497;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+      .site-header,
+      main,
+      .site-footer {
+        width: min(100% - 36px, 1040px);
+      }
+
+      .site-header {
+        padding-block: 20px;
+      }
+
+      main {
+        justify-content: flex-start;
+        padding-block: 74px 76px;
+      }
+
+      .hero {
+        margin-bottom: 44px;
+      }
+
+      .project-card {
+        grid-template-columns: 52px minmax(0, 1fr) 36px;
+        gap: 14px;
+        padding: 17px;
+        border-radius: 17px;
+      }
+
+      .project-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+      }
+
+      .project-arrow {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Projects</h1>
-    <ul>
-      <li><a href="https://gduation14-lgtm.github.io/BuildingFees/">Building Fees</a></li>
-    </ul>
-  </main>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="gduation14-lgtm projects home">
+        <span class="brand-mark" aria-hidden="true">g.</span>
+        <span>gduation14-lgtm</span>
+      </a>
+      <span class="header-note">Project directory</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">A small collection of useful tools</p>
+        <h1 id="page-title">Projects</h1>
+        <p class="intro">Simple, practical tools built to make everyday tasks a little easier.</p>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading">Featured project</h2>
+        <a class="project-card" href="https://gduation14-lgtm.github.io/BuildingFees/">
+          <span class="project-icon" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.5 20V7.5L12 4l7.5 3.5V20M2.5 20h19M8 9.5h1.5M14.5 9.5H16M8 13h1.5M14.5 13H16M10 20v-3.5a2 2 0 0 1 4 0V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="project-copy">
+            <span class="project-type">Browser tool</span>
+            <span class="project-title">Building Fees</span>
+            <span class="project-description">Calculate shared building expenses and export a clear report.</span>
+          </span>
+          <span class="project-arrow" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">A home for practical projects.</footer>
+  </div>
 </body>
 </html>
